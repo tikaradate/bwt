@@ -94,13 +94,43 @@ string cbwt(string w) {
 
 
 string inverse_bwt(string L){
+    vector<int> count(256, 0);
+    for(char ch : L) count[ch]++;
 
+    vector<int> start(256, 0);
+    int sum = 0;
+    for(int c = 0; c < 256; ++c){
+        start[c] = sum;
+        sum += count[c];
+    }
+
+    int n = L.size();
+    vector<int> occ(256, 0), next(n);
+    for(int i = 0; i < n; ++i){
+        char ch = L[i];
+        int r = occ[ch]++;
+        int j = start[ch] + r;
+        next[j] = i;
+    }   
+
+    int cur = next[0];
+    string w;
+    for(int i = 1; i < n; ++i){
+        cur = next[cur];
+        w.push_back(L[cur]);
+    }
+
+    return w + "$";    
 }
 
 
 int main(){
     string w;
     cin >> w;
-    cout << bwt(w) << endl;
-    cout << cbwt(w) << endl;
+    
+    //cout << bwt(w) << endl;
+    //cout << cbwt(w) << endl;
+
+    string a = bwt(w);
+    cout << inverse_bwt(a) << endl;
 }
